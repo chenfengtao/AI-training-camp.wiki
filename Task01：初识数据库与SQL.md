@@ -1,9 +1,11 @@
+
 一、初识数据库
+
+
 数据库是将大量数据保存起来，通过计算机加工而成的可以 进行高效访问的数据集合。该数据集合称为数据库（Database，DB）。用来管理数据库的计算机系统称为数据库管理系统（Database Management System，DBMS）。
 
 1.1 DBMS的种类
 DBMS 主要通过数据的保存格式（数据库的种类）来进行分类，现阶段主要有以下 5 种类型.
-
 层次数据库（Hierarchical Database，HDB）
 关系数据库（Relational Database，RDB）
 这种类型的 DBMS 称为关系数据库管理系统（Relational Database Management System，RDBMS）。
@@ -17,8 +19,8 @@ XML数据库（XML Database，XMLDB）
 
 
 二、初识 SQL
-2.1 概念介绍
 
+2.1 概念介绍
 
 数据库中存储的表结构类似于excel中的行和列，在数据库中，行称为记录，它相当于一条记录，列称为字段，它代表了表中存储的数据项目。
 
@@ -78,14 +80,18 @@ SQL 语句的单词之间需使用半角空格或换行符来进行分隔，且�
 请大家认真查阅《附录1 - SQL 语法规范》，养成规范的书写习惯。
 
 2.3 数据库的创建（ CREATE DATABASE 语句）
+
 语法：
+
 `CREATE DATABASE < 数据库名称 > ;`
 
 创建本课程使用的数据库
 `CREATE DATABASE shop;`
 
 2.4 表的创建（ CREATE TABLE 语句）
+
 语法：
+
 `CREATE TABLE < 表名 >
 ( < 列名 1> < 数据类型 > < 该列所需约束 > ,
   < 列名 2> < 数据类型 > < 该列所需约束 > ,
@@ -97,6 +103,7 @@ SQL 语句的单词之间需使用半角空格或换行符来进行分隔，且�
   < 该表的约束 1> , < 该表的约束 2> ,……);`
 
 创建本课程用到的商品表
+
 `CREATE TABLE product(
      product_id CHAR(4) NOT NULL, 
      product_name VARCHAR(100) NOT NULL, 
@@ -109,10 +116,12 @@ SQL 语句的单词之间需使用半角空格或换行符来进行分隔，且�
 
 
 2.5 命名规则
+
 只能使用半角英文字母、数字、下划线（_）作为数据库、表和列的名称
 名称必须以半角英文字母开头
 
 2.6 数据类型的指定
+
 数据库创建的表，所有的列都必须指定数据类型，每一列都不能存储与该列数据类型不符的数据。
 
 四种最基本的数据类型
@@ -138,11 +147,14 @@ PRIMARY KEY是主键约束，代表该列是唯一值，可以通过该列取出
 
 2.8 表的删除和更新
 删除表的语法：
+
 `DROP TABLE < 表名 > ;`
 
 删除 product 表
 需要特别注意的是，删除的表是无法恢复的，只能重新插入，请执行删除操作时无比要谨慎。
+
 `DROP TABLE product;`
+
 
 添加列的 ALTER TABLE 语句
 ALTER TABLE < 表名 > ADD COLUMN < 列的定义 >;
@@ -153,13 +165,16 @@ ALTER TABLE < 表名 > DROP COLUMN < 列名 >;
 删除 product_name_pinyin 列
 ALTER TABLE product DROP COLUMN product_name_pinyin;
 ALTER TABLE 语句和 DROP TABLE 语句一样，执行之后无法恢复。误添的列可以通过 ALTER TABLE 语句删除，或者将表全部删除之后重新再创建。
-【扩展内容】
+
+
 
 清空表内容
 TRUNCATE TABLE TABLE_NAME;
+
 优点：相比drop``/``delete，truncate用来清除数据时，速度最快。
 
 数据的更新
+
 基本语法：
 
 UPDATE <表名>
@@ -167,6 +182,7 @@ SET <列名> = <表达式> [, <列名2>=<表达式2>...];
 WHERE <条件>;  -- 可选，非常重要。
 ORDER BY 子句;  --可选
 LIMIT 子句; --可选
+
 使用 update 时要注意添加 where 条件，否则将会将所有的行按照语句修改
 
 -- 修改所有的注册时间
@@ -200,6 +216,7 @@ UPDATE product
 该写法可以得到正确结果，但是代码较为繁琐。可以采用合并的方法来简化代码。
 
 -- 合并后的写法
+
 `UPDATE product
    SET sale_price = sale_price * 10,
        purchase_price = purchase_price / 2
@@ -209,6 +226,7 @@ UPDATE product
 
 2.9 向 product 表中插入数据
 为了学习INSERT语句用法，我们首先创建一个名为productins的表，建表语句如下：
+
 `CREATE TABLE productins
 (product_id    CHAR(4)      NOT NULL,
 product_name   VARCHAR(100) NOT NULL,
@@ -224,9 +242,12 @@ INSERT INTO <表名> (列1, 列2, 列3, ……) VALUES (值1, 值2, 值3, ……
 对表进行全列 INSERT 时，可以省略表名后的列清单。这时 VALUES子句的值会默认按照从左到右的顺序赋给每一列。
 
 -- 包含列清单
+
 INSERT INTO productins (product_id, product_name, product_type, 
 sale_price, purchase_price, regist_date) VALUES ('0005', '高压锅', '厨房用具', 6800, 5000, '2009-01-15');
+
 -- 省略列清单
+
 INSERT INTO productins 
 VALUES ('0005', '高压锅', '厨房用具', 6800, 5000, '2009-01-15');  
 原则上，执行一次 INSERT 语句会插入一行数据。插入多行时，通常需要循环执行相应次数的 INSERT 语句。其实很多 RDBMS 都支持一次插入多行数据
@@ -266,6 +287,7 @@ PRIMARY KEY (product_id));
 
 
 -- 将商品表中的数据复制到商品复制表中
+
 ``INSERT INTO productocpy (product_id, product_name, product_type, sale_price, purchase_price, regist_date)
 SELECT product_id, product_name, product_type, sale_price, 
 purchase_price, regist_date
@@ -274,7 +296,9 @@ FROM Product;  `
 
 
 本课程用表插入数据sql如下：
+
 - DML ：插入数据
+
 `STARTTRANSACTION;
 INSERT INTO product VALUES('0001', 'T恤衫', '衣服', 1000, 500, '2009-09-20');
 INSERT INTO product VALUES('0002', '打孔器', '办公用品', 500, 320, '2009-09-11');
@@ -286,6 +310,7 @@ INSERT INTO product VALUES('0007', '擦菜板', '厨房用具', 880, 790, '2008-
 INSERT INTO product VALUES('0008', '圆珠笔', '办公用品', 100, NULL, '2009-11-11');
 COMMIT;
 `
+
 
 
 
